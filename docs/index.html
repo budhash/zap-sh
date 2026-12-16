@@ -211,7 +211,11 @@
       <p>A single bash script that generates other bash scripts. Pick a template, give it a name and some metadata, and <span class="inline-code">zap-sh</span> emits a ready-to-run script. Your code lives in a protected <span class="inline-code">##( app</span> section that is preserved when you later refresh the framework with <span class="inline-code">zap-sh update</span>.</p>
       <span class="label">install</span>
       <p>Install with Homebrew:</p>
-      <pre class="code">brew install budhash/tools/zap-sh</pre>
+      <pre class="code">brew tap budhash/tools
+brew trust --formula budhash/tools/zap-sh
+brew install zap-sh</pre>
+      <p>Homebrew 6.0 made third-party taps untrusted by default, so the <span class="inline-code">brew trust</span>
+      step is required &mdash; without it <span class="inline-code">brew install</span> refuses to load the formula.</p>
       <p>Or grab the latest released script directly (branch-independent), make it executable:</p>
       <pre class="code">curl -kL https://github.com/budhash/zap-sh/releases/latest/download/zap-sh &gt; zap-sh
 chmod +x zap-sh</pre>

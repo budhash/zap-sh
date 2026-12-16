@@ -69,8 +69,10 @@ zap-sh generates bash scripts from templates, similar to how cookiecutter works 
 ## Quick Start
 
 ```bash
-# Install zap-sh (Homebrew)
-brew install budhash/tools/zap-sh
+# Install zap-sh (Homebrew — the trust step is required on Homebrew 6.0+)
+brew tap budhash/tools
+brew trust --formula budhash/tools/zap-sh
+brew install zap-sh
 # ...or download the script directly:
 # curl -Lo ~/.local/bin/zap-sh https://raw.githubusercontent.com/budhash/zap-sh/main/zap-sh && chmod +x ~/.local/bin/zap-sh
 
@@ -104,8 +106,10 @@ curl -sL https://raw.githubusercontent.com/budhash/zap-sh/main/zap-sh | \
 
 ```bash
 # Homebrew (recommended)
-brew install budhash/tools/zap-sh
-# or: brew tap budhash/tools && brew install zap-sh
+brew tap budhash/tools
+brew trust --formula budhash/tools/zap-sh   # Homebrew 6.0+: third-party taps need explicit trust
+brew install zap-sh
+# or trust the whole tap: brew trust budhash/tools
 
 # User installation
 curl -Lo ~/.local/bin/zap-sh https://raw.githubusercontent.com/budhash/zap-sh/main/zap-sh
